@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenerSight",
+  "version": "1.0.2",
+  "description": "Compare financial metrics from Screener.in side-by-side. Save companies, view historical data, and export to CSV/Excel/PDF.",
+  "minimum_chrome_version": "88",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.screener.in/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.screener.in/company/*"],
+      "js": ["content/extractor.js", "content/ui.js"]
+    }
+  ],
+  "offline_enabled": false
+}
